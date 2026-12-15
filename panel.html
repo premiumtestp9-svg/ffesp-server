@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FF MAX • ESP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg1:#07090f;--bg2:#0d1018;--bg3:#131720;--silver:#c8d2e0;--silver-hi:#f2f6fc;--silver-lo:#8b97ab;--neon:#00ffa6;--cyan:#00d4ff;--glass:rgba(22,26,36,.62);--border:rgba(200,210,224,.10);--text:#e8edf5;--muted:#6e7a94}
+body{font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#111a2b 0%,transparent 55%),radial-gradient(ellipse at 85% 30%,#1b1428 0%,transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2) 45%,var(--bg3));background-attachment:fixed;padding:20px 14px 110px;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(200,210,224,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(200,210,224,.028) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 25%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 25%,#000,transparent 75%);animation:gridDrift 22s linear infinite}
+@keyframes gridDrift{to{background-position:44px 44px}}
+.wrap{position:relative;z-index:2;max-width:500px;margin:0 auto}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.brand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px;padding:11px 16px;background:linear-gradient(135deg,rgba(200,210,224,.07),rgba(200,210,224,.02));border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(18px);animation:slideDown .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.brand svg{width:28px;height:28px}
+.brand-t{font-size:12.5px;font-weight:800;letter-spacing:1.6px;background:linear-gradient(180deg,#fff,#9fb0c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-s{font-size:9.5px;color:var(--muted);letter-spacing:1px;margin-top:1px}
+.header{display:flex;align-items:center;gap:14px;margin-bottom:16px;animation:slideDown .6s cubic-bezier(.2,.8,.2,1)}
+.logo{width:50px;height:50px;border-radius:16px;flex-shrink:0;background:linear-gradient(135deg,#e6edf7,#8b97ab);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(200,210,224,.3),inset 0 2px 6px rgba(255,255,255,.6);animation:floaty 3.2s ease-in-out infinite;transform-style:preserve-3d}
+.logo svg{width:28px;height:28px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateX(0) rotateY(0)}50%{transform:translateY(-6px) rotateX(8deg) rotateY(-8deg)}}
+.header-text h1{font-size:21px;font-weight:800;letter-spacing:-.5px;background:linear-gradient(90deg,#fff,#9fb0c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.header-text p{font-size:11.5px;color:var(--muted);margin-top:2px}
+.timer{background:linear-gradient(135deg,rgba(200,210,224,.09),rgba(200,210,224,.02));border:1px solid rgba(200,210,224,.18);border-radius:16px;padding:14px 16px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(18px);animation:cardIn .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.1s}
+.t-label{font-size:10px;color:var(--silver-lo);letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.t-val{font-size:20px;font-weight:800;color:#fff;margin-top:3px;font-variant-numeric:tabular-nums}
+.t-key{font-size:9.5px;color:var(--muted);margin-top:3px;font-family:monospace}
+.badge{font-size:10px;padding:6px 12px;background:rgba(0,255,166,.15);border:1px solid rgba(0,255,166,.45);border-radius:20px;color:var(--neon);font-weight:700;letter-spacing:.8px;animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.65}}
+.card{background:var(--glass);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--border);border-radius:22px;padding:18px 16px 14px;margin-bottom:15px;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:cardIn .55s cubic-bezier(.2,.8,.2,1) backwards;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1.5px;background:linear-gradient(90deg,transparent,var(--silver-hi),transparent);opacity:.6;animation:edgeGlow 3.5s ease-in-out infinite}
+@keyframes edgeGlow{0%,100%{opacity:.25}50%{opacity:.9}}
+.card-title{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--silver);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:dotPulse 1.6s ease-in-out infinite}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(200,210,224,.055)}
+.row:last-child{border-bottom:none}
+.row-left{display:flex;align-items:center;gap:11px}
+.ico{width:32px;height:32px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(200,210,224,.08),rgba(200,210,224,.02));border:1px solid var(--border);color:var(--silver-lo);transition:all .3s}
+.ico svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.row.active .ico{background:linear-gradient(180deg,rgba(0,255,166,.16),rgba(0,255,166,.04));border-color:rgba(0,255,166,.4);color:var(--neon);box-shadow:0 0 14px rgba(0,255,166,.22)}
+.row-label{font-size:13.5px;font-weight:600;color:#dfe6f0}
+.row-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.row.active .row-label{color:var(--neon)}
+.sw{position:relative;width:50px;height:28px;flex-shrink:0;background:rgba(200,210,224,.08);border-radius:15px;cursor:pointer;border:1px solid rgba(200,210,224,.12);box-shadow:inset 0 2px 6px rgba(0,0,0,.55);transition:all .35s cubic-bezier(.4,0,.2,1)}
+.sw.on{background:linear-gradient(135deg,#d8e2f0,#9fb0c6);border-color:rgba(255,255,255,.5);box-shadow:0 0 16px rgba(200,210,224,.4),inset 0 2px 6px rgba(0,0,0,.2)}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(180deg,#fff,#cfd8e6);transition:all .35s cubic-bezier(.4,0,.2,1);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.9)}
+.sw.on::after{left:25px;transform:scale(1.06)}
+.sw:active{transform:scale(.94)}
+.slider-wrap{padding:8px 4px 4px}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.slider-val{font-size:15px;font-weight:800;color:var(--silver-hi);text-shadow:0 0 14px rgba(200,210,224,.4);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:rgba(200,210,224,.1);outline:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fb0c6 70%);cursor:pointer;border:2px solid rgba(255,255,255,.75);box-shadow:0 0 14px rgba(200,210,224,.6),0 3px 8px rgba(0,0,0,.5)}
+.btn-launch{width:100%;padding:18px;margin-top:6px;background:linear-gradient(135deg,#e6edf7 0%,#a8b6cc 48%,#7b8aa3 100%);background-size:200% 200%;color:#080c14;border:none;border-radius:18px;font-family:'Inter',sans-serif;font-weight:800;font-size:15.5px;letter-spacing:.4px;cursor:pointer;box-shadow:0 12px 34px rgba(200,210,224,.22),inset 0 2px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;animation:btnGrad 4s ease infinite}
+.btn-launch svg{width:20px;height:20px;stroke:#080c14;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes btnGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn-launch:active{transform:scale(.96) translateY(2px)}
+.btn-launch::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-120%}60%,100%{left:130%}}
+.status-bar{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:11.5px;color:var(--muted)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--neon);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,166,.5)}50%{opacity:.7;box-shadow:0 0 0 7px rgba(0,255,166,0)}}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(90px) scale(.9);background:rgba(14,18,26,.97);backdrop-filter:blur(18px);border:1px solid rgba(200,210,224,.35);border-radius:14px;padding:12px 22px;font-size:12.5px;font-weight:600;color:var(--silver-hi);transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:100;opacity:0;box-shadow:0 10px 32px rgba(0,0,0,.65)}
+.toast.show{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e8edf5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+    <div><div class="brand-t">KANHA ESP</div><div class="brand-s">PREMIUM OVERLAY SYSTEM</div></div>
+  </div>
+
+  <div class="header">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#080c14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+    <div class="header-text"><h1>FF MAX ESP</h1><p>Premium Control System</p></div>
+  </div>
+
+  <div class="timer">
+    <div><div class="t-label">License Active</div><div class="t-val" id="timerVal">--d --h --m</div><div class="t-key" id="keyDisplay">key: hidden</div></div>
+    <div class="badge" id="badge">ACTIVE</div>
+  </div>
+
+  <div class="card" data-tilt>
+    <div class="card-title"><span class="dot"></span>Visuals</div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div><div class="row-label">ESP Master</div><div class="row-sub">Enable all visuals</div></div></div><div class="sw on" data-k="enabled"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg></div><div><div class="row-label">Player Box</div><div class="row-sub">Corner bracket box</div></div></div><div class="sw on" data-k="box"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 1112 0c0 4.5-6 10-6 10z"/><path d="M12 13v-4"/></svg></div><div><div class="row-label">Health Bar</div><div class="row-sub">Vertical gradient</div></div></div><div class="sw on" data-k="health"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><div class="row-label">Player Name</div><div class="row-sub">Username above box</div></div></div><div class="sw" data-k="name"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21L21 3"/><path d="M3 21h6M21 3v6"/></svg></div><div><div class="row-label">Snap Lines</div><div class="row-sub">Line to target</div></div></div><div class="sw" data-k="lines"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M12 11v13M8 21h8"/></svg></div><div><div class="row-label">Head Marker</div><div class="row-sub">Head dot indicator</div></div></div><div class="sw" data-k="head_marker"></div></div>
+  </div>
+
+  <div class="card" data-tilt>
+    <div class="card-title"><span class="dot"></span>Range</div>
+    <div class="slider-wrap">
+      <div class="slider-head"><span class="row-label">Max Distance</span><span class="slider-val"><span id="distVal">200</span>m</span></div>
+      <input type="range" id="dist" min="10" max="500" value="200">
+    </div>
+  </div>
+
+  <div class="card" data-tilt>
+    <div class="card-title"><span class="dot"></span>Combat</div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></div><div><div class="row-label">Aimbot</div><div class="row-sub">Auto-lock on target</div></div></div><div class="sw" data-k="aimbot"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><div><div class="row-label">Silent Aim</div><div class="row-sub">Invisible lock</div></div></div><div class="sw" data-k="silent_aim"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="row-label">FOV Circle</div><div class="row-sub">Show aim radius</div></div></div><div class="sw" data-k="aim_fov"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9-9 9-9-9z"/><path d="M12 3v18"/></svg></div><div><div class="row-label">No Recoil</div><div class="row-sub">Zero weapon kick</div></div></div><div class="sw" data-k="no_recoil"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 2H3v4h18V2zM3 6l2 15h14l2-15"/><path d="M9 10v7M15 10v7"/></svg></div><div><div class="row-label">No Reload</div><div class="row-sub">Infinite ammo</div></div></div><div class="sw" data-k="no_reload"></div></div>
+  </div>
+
+  <div class="card" data-tilt>
+    <div class="card-title"><span class="dot"></span>Misc</div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 100 18 9 9 0 000-18z"/><path d="M8 12h8M12 8v8"/></svg></div><div><div class="row-label">Ghost Hack</div><div class="row-sub">Collision bypass</div></div></div><div class="sw" data-k="ghost_hack"></div></div>
+    <div class="row"><div class="row-left"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div><div class="row-label">Speed Boost</div><div class="row-sub">Time scale x2</div></div></div><div class="sw" data-k="speed_boost"></div></div>
+  </div>
+
+  <button class="btn-launch" onclick="launchGame()">
+    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    <span>LAUNCH FF MAX</span>
+  </button>
+  <div class="status-bar"><div class="status-dot"></div><span id="statusText">Connected • Ready</span></div>
+</div>
+<div class="toast" id="toast">Config saved</div>
+
+<script>
+const state={enabled:true,box:true,health:true,name:false,lines:false,head_marker:false,aimbot:false,silent_aim:false,aim_fov:false,no_recoil:false,no_reload:false,ghost_hack:false,speed_boost:false,max_dist:200};
+const LICENSE_KEY="__LICENSE_KEY__";
+const EXPIRES=parseInt("__EXPIRES__");
+const LABEL="__LABEL__";
+
+let saveTimer=null;const toast=document.getElementById('toast');
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),2000)}
+document.getElementById('keyDisplay').textContent='key: '+LICENSE_KEY.slice(0,10)+'...'+LICENSE_KEY.slice(-4);
+
+function syncRowActive(sw){const row=sw.closest('.row');if(row)row.classList.toggle('active',sw.classList.contains('on'))}
+document.querySelectorAll('.sw').forEach(sw=>{syncRowActive(sw);sw.onclick=()=>{sw.classList.toggle('on');state[sw.dataset.k]=sw.classList.contains('on');syncRowActive(sw);debouncedSave()}});
+const distEl=document.getElementById('dist');
+function updateSliderFill(){const pct=((distEl.value-distEl.min)/(distEl.max-distEl.min))*100;distEl.style.background=`linear-gradient(90deg, var(--silver) ${pct}%, rgba(200,210,224,.1) ${pct}%)`}
+distEl.oninput=e=>{state.max_dist=+e.target.value;document.getElementById('distVal').textContent=state.max_dist;updateSliderFill();debouncedSave()};
+updateSliderFill();
+function debouncedSave(){clearTimeout(saveTimer);saveTimer=setTimeout(push,250)}
+function push(){fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)}).then(()=>{document.getElementById('statusText').textContent='Saved • '+new Date().toLocaleTimeString()})}
+function launchGame(){showToast('Launching FF MAX...');fetch('/launch').then(r=>r.text()).then(t=>{showToast(t);document.getElementById('statusText').textContent=t})}
+
+// countdown timer
+function tick(){const now=Math.floor(Date.now()/1000);let left=EXPIRES-now;
+if(left<=0){document.getElementById('timerVal').textContent='EXPIRED';document.getElementById('badge').textContent='EXPIRED';document.getElementById('badge').classList.add('off');return}
+const d=Math.floor(left/86400),h=Math.floor((left%86400)/3600),m=Math.floor((left%3600)/60);
+document.getElementById('timerVal').textContent=`${d}d ${h}h ${m}m`}
+tick();setInterval(tick,1000);
+
+// heartbeat every 60s
+function hb(){fetch('/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:LICENSE_KEY})})}
+hb();setInterval(hb,60000);
+
+document.querySelectorAll('[data-tilt]').forEach(card=>{card.addEventListener('touchmove',e=>{const t=e.touches[0];const r=card.getBoundingClientRect();const x=(t.clientX-r.left)/r.width-0.5;const y=(t.clientY-r.top)/r.height-0.5;card.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(6px)`},{passive:true});card.addEventListener('touchend',()=>{card.style.transform=''})});
+
+fetch('/load').then(r=>r.json()).then(cfg=>{Object.keys(cfg).forEach(k=>{if(k==='max_dist'){distEl.value=cfg[k];document.getElementById('distVal').textContent=cfg[k];state[k]=cfg[k];updateSliderFill()}else{const sw=document.querySelector(`.sw[data-k="${k}"]`);if(sw){sw.classList.toggle('on',cfg[k]);state[k]=cfg[k];syncRowActive(sw)}}});document.getElementById('statusText').textContent='Config loaded • Ready'});
+</script>
+</body>
+</html>
